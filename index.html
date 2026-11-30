@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Simulateur MALI — PRAGA 100 %</title>
+<title>Simulateur MALI · PRAGA 100 %</title>
 <!-- Police Raleway hébergée par PRAGA (dépôt notices-et-simulateurs/fonts) : aucun appel aux serveurs de Google -->
 <link rel="preload" href="https://pragaassurances.github.io/notices-et-simulateurs/fonts/raleway-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Raleway';font-style:normal;font-weight:100 900;font-display:swap;src:url("https://pragaassurances.github.io/notices-et-simulateurs/fonts/raleway-latin-wght-normal.woff2") format("woff2");}</style>
@@ -230,7 +230,7 @@ const AGE_RCO = (window.PRAGA_TARIFS && window.PRAGA_TARIFS.ageRetraiteRCO) || [
     <div class="print-header">
       <div class="ph-logo">PRAGA Assurances</div>
       <div class="ph-sub">Association loi 1901</div>
-      <div class="ph-title">Calcul de cotisation PRAGA 100 % — MALI</div>
+      <div class="ph-title">Calcul de cotisation PRAGA 100 % MALI</div>
       <div class="ph-date" id="printDate"></div>
       <div class="ph-recap" id="printRecap"></div>
     </div>
@@ -276,7 +276,7 @@ const AGE_RCO = (window.PRAGA_TARIFS && window.PRAGA_TARIFS.ageRetraiteRCO) || [
 
       <div class="fin-row">
         <div>
-          <div class="total-tag">Fermeture du contrat — fin de la rente d'invalidité</div>
+          <div class="total-tag">Fermeture du contrat : fin de la rente d'invalidité</div>
           <div class="total-sub" id="finSub"></div>
         </div>
         <div class="total-right">
@@ -293,8 +293,8 @@ const AGE_RCO = (window.PRAGA_TARIFS && window.PRAGA_TARIFS.ageRetraiteRCO) || [
       <p class="mention-nc">Simulation indicative et non contractuelle, établie à partir des informations saisies.</p>
 
       <div class="print-footer-note">
-        Calcul établi le <span id="printDateFooter"></span> — Cotisation TTC en euros, tarif familial PRAGA 100 % MALI.<br>
-        PRAGA Assurances — Association loi 1901 — praga-assurances.fr
+        Calcul établi le <span id="printDateFooter"></span>. Cotisation TTC en euros, tarif familial PRAGA 100 % MALI.<br>
+        PRAGA Assurances · Association loi 1901 · praga-assurances.fr
       </div>
 
       <div class="actions-bar">
@@ -310,9 +310,9 @@ const AGE_RCO = (window.PRAGA_TARIFS && window.PRAGA_TARIFS.ageRetraiteRCO) || [
 
 <footer class="site-footer">
   <p>
-    PRAGA Assurances — Association loi 1901 — outil interne du service Gestion<br>
+    PRAGA Assurances · Association loi 1901 · outil interne du service Gestion<br>
     Fermeture du contrat à la fin de la rente d'invalidité : dernier jour du trimestre civil au cours duquel l'assuré atteint l'âge d'ouverture des droits à la retraite RCO.<br>
-    Cotisation familiale PRAGA 100 % MALI = rente d'invalidité annuelle × taux contractuel × taux d'appel — sous réserve de modification des taux.
+    Cotisation familiale PRAGA 100 % MALI = rente d'invalidité annuelle × taux contractuel × taux d'appel, sous réserve de modification des taux.
   </p>
 </footer>
 
@@ -381,7 +381,7 @@ function calc() {
   $('resultsCard').style.display = 'block';
   dateNeo = fmtD(fr.fin);
   $('dateFermeture').textContent = dateNeo;
-  $('finSub').textContent = `Âge d'ouverture des droits RCO : ${libAge(fr.regle)}, atteint le ${fmtD(fr.atteint)} — la rente est versée jusqu'au dernier jour de ce trimestre civil.`;
+  $('finSub').textContent = `Âge d'ouverture des droits RCO : ${libAge(fr.regle)}, atteint le ${fmtD(fr.atteint)}. La rente est versée jusqu'au dernier jour de ce trimestre civil.`;
   $('copyDateLabel').textContent = 'Copier';
   const sansCotisation = (msg) => {
     montantNeo = null;
@@ -408,7 +408,7 @@ function calc() {
 
   const isPleine = dateEffet <= debut1jan && finPeriode >= fin31dec;
   const joursR = daysBetween(dateEffet, finPeriode) + 1;
-  $('periodeHint').innerHTML = `Période de cotisation ${annee} : <strong>du ${fmtD(dateEffet)} au ${fmtD(finPeriode)}</strong>${isPleine ? ' — année complète' : ` — ${joursR} jour${joursR>1?'s':''} sur ${joursT}`}.`;
+  $('periodeHint').innerHTML = `Période de cotisation ${annee} : <strong>du ${fmtD(dateEffet)} au ${fmtD(finPeriode)}</strong>${isPleine ? ' (année complète)' : ` (${joursR} jour${joursR>1?'s':''} sur ${joursT})`}.`;
 
   if (renteStr === '') { sansCotisation(''); return; }
   const rente = parseFloat(renteStr);
@@ -438,7 +438,7 @@ function calc() {
   $('thTauxC').textContent = `Taux contractuel ${annee}`;
   $('resultRows').innerHTML = `
     <tr>
-      <td><div class="td-name">PRAGA 100 % — MALI</div><div class="td-meta">Taux ${annee} · assiette : rente ${fmt(rente)}</div></td>
+      <td><div class="td-name">PRAGA 100 % MALI</div><div class="td-meta">Taux ${annee} · assiette : rente ${fmt(rente)}</div></td>
       <td class="td-rate" data-label="Contractuel">${fmtPct(t.tauxContractuel, 2)}</td>
       <td class="td-rate" data-label="Appel">${fmtPct(t.tauxAppel)}</td>
       <td class="td-rate" data-label="Effectif">${fmtPct(tauxEffectif, 2)}</td>
